@@ -1,10 +1,9 @@
 {
-  "zoom": 1.0,
+  "zoom": 1,
   "sounds": {
     "enabled": true
   },
-  "font_size": 13.0,
+  "font_size": 13,
   "font_ligatures": true,
-  "ui_font": "Annotation Mono",
-  "minimum_contrast": 1.0
+  "minimum_contrast": 1
 }

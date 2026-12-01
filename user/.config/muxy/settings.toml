@@ -15,7 +15,6 @@ agent_sessions_pinned = true
 agent_sessions_position = "right"
 agent_sessions_providers = [
     "Claude",
-    "Codex",
     "Copilot",
     "Droid",
     "Pi",

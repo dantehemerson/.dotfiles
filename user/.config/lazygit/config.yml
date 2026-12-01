@@ -5,10 +5,15 @@ gui:
 git:
   diffRenderers:
     - name: difftonic
-      type: stdinFilter
+      # type: stdinFilter
       colorArg: never
-      command: difftonic --theme system
+      command: difftonic --theme dark
+      # command: /Users/d/coding/diff_for_lazygit/target/debug/difftonic --theme dark
     - type: rawGit # git's default diff
       name: default
     - command: diff-so-fancy
-
+    - name: delta
+      type: stdinFilter
+      colorArg: never
+      command: delta --paging=never
+  branchLogCmd: "git log --graph --color=always --abbrev-commit --decorate --date=relative --oneline {{branchName}} --"
