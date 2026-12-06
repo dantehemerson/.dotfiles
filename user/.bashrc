@@ -1,6 +1,15 @@
 # Omarchy environment (OMARCHY_PATH + PATH), needed even for non-interactive shells
 [[ -r /usr/share/omarchy/default/bash/env-bootstrap ]] && source /usr/share/omarchy/default/bash/env-bootstrap
 
+# Tools installed outside the distro package manager (atuin, opencode, zed,
+# mise shims, ...) live in per-user bin directories. Add them before the
+# interactive-only guard below so scripts and CI (`bash -lc`) find them too.
+[ -f "$HOME/.local/bin/env" ] && . "$HOME/.local/bin/env"
+[ -f "$HOME/.atuin/bin/env" ] && . "$HOME/.atuin/bin/env"
+export PATH="$PATH:$HOME/.local/bin"
+export PATH="$HOME/.atuin/bin:$PATH"
+export PATH="$HOME/.opencode/bin:$PATH"
+
 # If not running interactively, don't do anything else (leave this above the rc source)
 [[ $- != *i* ]] && return
 
@@ -119,8 +128,6 @@ if [[ -z "${OMARCHY_PATH:-}" ]]; then
   PROMPT_COMMAND="prompt_hook"
 fi
 
-export PATH=$PATH:$HOME/.local/bin
-
 # pnpm (macOS only)
 if [[ "$(uname)" == "Darwin" ]]; then
   export PNPM_HOME="$HOME/Library/pnpm"
@@ -129,13 +136,6 @@ if [[ "$(uname)" == "Darwin" ]]; then
   *) export PATH="$PNPM_HOME:$PATH" ;;
   esac
 fi
-
-[ -f "$HOME/.local/bin/env" ] && . "$HOME/.local/bin/env"
-
-[ -f "$HOME/.atuin/bin/env" ] && . "$HOME/.atuin/bin/env"
-
-# opencode
-export PATH="$HOME/.opencode/bin:$PATH"
 
 if command -v atuin >/dev/null 2>&1; then
   [[ -f ~/.bash-preexec.sh ]] && source ~/.bash-preexec.sh
